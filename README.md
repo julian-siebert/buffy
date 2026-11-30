@@ -10,19 +10,38 @@
 
 <p align="center">
   <a href="https://github.com/julian-siebert/buffy/actions/workflows/ci.yml">
-    <img src="https://github.com/julian-siebert/buffy/actions/workflows/ci.yml/badge.svg" alt="CI">
+    <img src="https://img.shields.io/github/actions/workflow/status/julian-siebert/buffy/ci.yml?label=CI&color=4cc9f0" alt="CI">
   </a>
   <a href="https://github.com/julian-siebert/buffy/releases">
-    <img src="https://img.shields.io/github/v/release/julian-siebert/buffy?color=blueviolet" alt="Release">
+    <img src="https://img.shields.io/github/v/release/julian-siebert/buffy?color=b5179e" alt="Release">
   </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License">
+    <img src="https://img.shields.io/badge/license-Apache--2.0-f72585.svg" alt="License">
   </a>
 </p>
 
 ---
 
 Buffy builds and publishes Protocol Buffer schemas across multiple language ecosystems from a single configuration file. Define your schema once, ship it to crates.io, Maven Central, npm, and Go modules - without juggling five build systems.
+
+```mermaid
+flowchart LR
+    proto[".proto files"] --> buffy
+    manifest["Buffy.toml"] --> buffy
+    profiles[".buffy/*.toml"] --> buffy
+    buffy(("buffy")) --> crates["crates.io"]
+    buffy --> maven["Maven Central"]
+    buffy --> npm["npm"]
+    buffy --> pypi["PyPI"]
+    buffy --> git["Git remote"]
+
+    classDef input fill:#3a0ca3,stroke:#3a0ca3,color:#ffffff
+    classDef core fill:#f72585,stroke:#b5179e,color:#ffffff
+    classDef target fill:#4cc9f0,stroke:#4cc9f0,color:#10002b
+    class proto,manifest,profiles input
+    class buffy core
+    class crates,maven,npm,pypi,git target
+```
 
 ## Supported targets
 
@@ -42,7 +61,7 @@ Buffy builds and publishes Protocol Buffer schemas across multiple language ecos
 curl -sSL https://pkgs.julian-siebert.de/buffy/install.sh | sh
 ```
 
-For specific versions or other installation methods, see the [documentation](https://docs.julian-siebert.de/buffy/getting-started/installation).
+Binaries exist for Linux (x86_64, ARM64), macOS (Apple Silicon) and Windows (x86_64). For specific versions or other installation methods, see the [documentation](https://books.julian-siebert.de/buffy/getting-started/installation.html).
 
 ## Quick example
 
@@ -93,6 +112,13 @@ buffy --publish
 
 Each profile is built and published in parallel.
 
+| Flag | |
+|---|---|
+| `--publish`, `-p` | Publish each profile after a successful build |
+| `--publish-version 1.2.3` | Override the version from `Buffy.toml`, e.g. with a version from a Git tag |
+| `--container`, `-c` | Run inside Docker or Podman with every toolchain preinstalled; the image is built once and cached |
+| `--verbose` | Show the full output of `cargo`, `mvn`, `npm` and the other tools |
+
 ## Use in GitHub Actions
 
 ```yaml
@@ -112,12 +138,12 @@ Set only the secrets for the targets you actually publish to.
 
 ## Documentation
 
-Full documentation is available at [docs.julian-siebert.de/buffy](https://docs.julian-siebert.de/buffy/), including:
+Full documentation is available at [books.julian-siebert.de/buffy](https://books.julian-siebert.de/buffy/), including:
 
-- [The manifest format](https://docs.julian-siebert.de/buffy/reference/manifest)
-- [Profile configuration per language](https://docs.julian-siebert.de/buffy/reference/profiles)
-- [Environment variables](https://docs.julian-siebert.de/buffy/reference/environment-variables)
-- [Command-line interface](https://docs.julian-siebert.de/buffy/reference/cli)
+- [The manifest format](https://books.julian-siebert.de/buffy/reference/manifest.html)
+- [Profile configuration per language](https://books.julian-siebert.de/buffy/reference/profiles.html)
+- [Environment variables](https://books.julian-siebert.de/buffy/reference/environment-variables.html)
+- [Command-line interface](https://books.julian-siebert.de/buffy/reference/cli.html)
 
 ## Status
 
